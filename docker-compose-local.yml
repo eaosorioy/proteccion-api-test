@@ -1,0 +1,33 @@
+# docker-compose.yml
+version: '3.8'
+services:
+
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=proteccion
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=proteccion
+      - PGDATA=/var/lib/postgresql/data-15
+      - PGUSER=postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data-15
+    ports:
+      - "5432:5432"
+    expose:
+      - 5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready", "-q", "-U", "postgres"]
+      retries: 20
+    restart: always
+
+  flyway:
+    image: flyway/flyway:9.22
+    command: -url=jdbc:postgresql://postgres:5432/proteccion -user=proteccion -password=password -connectRetries=60 migrate
+    volumes:
+      - $PWD/src/main/resources/db/migration:/flyway/sql
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:

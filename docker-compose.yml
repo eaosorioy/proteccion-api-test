@@ -1,0 +1,16 @@
+# docker-compose.yml
+version: '3.8'
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - flyway
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://dpg-d293n2er433s73c6agb0-a:5432/proteccion_o22q
+      SPRING_DATASOURCE_USERNAME: proteccion
+      SPRING_DATASOURCE_PASSWORD: 6z66URgw69sGraqldkb0ssnSuIinVzJ8
+    ports:
+      - "8080:8080"
